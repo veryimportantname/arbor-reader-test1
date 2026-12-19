@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171717">
-  <meta name="description" content="A simple, privacy-friendly text-to-speech reader with adjustable voice pacing.">
+  <meta name="description" content="A scene-aware, privacy-friendly text-to-speech reader with expressive pacing and dialogue interpretation.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -21,7 +21,7 @@
     <section class="reader-card" aria-labelledby="reader-heading">
       <div class="section-heading"><div><p class="eyebrow">Your reading desk</p><h2 id="reader-heading">Read aloud</h2></div><span id="status" class="status" role="status">Ready</span></div>
       <label class="field-label" for="text-input">Text to read</label>
-      <textarea id="text-input" spellcheck="true" placeholder="Paste or type something you'd like Arbor Reader to read aloud…">Welcome to Arbor Reader. Paste your text here, choose a voice, and press play. You can adjust the pace and pauses to create a more comfortable listening experience.</textarea>
+      <textarea id="text-input" spellcheck="true" placeholder="Paste or type something you'd like Arbor Reader to read aloud…">Welcome to Arbor Reader. Paste your text here, choose a voice, and press play. Now imagine a character whispering, “I thought you were gone.” Another voice answers, “I'M RIGHT HERE!” Arbor will try to interpret the scene and shape the delivery.</textarea>
       <div class="toolbar">
         <button id="play-button" class="button primary" type="button">▶ Play</button>
         <button id="pause-button" class="button secondary" type="button" disabled>Ⅱ Pause</button>
@@ -29,6 +29,15 @@
         <span class="spacer"></span><span id="progress-label" class="progress-label">0%</span>
       </div>
       <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </section>
+
+    <section class="settings-card" aria-labelledby="interpretation-heading">
+      <div class="section-heading"><div><p class="eyebrow">Read between the lines</p><h2 id="interpretation-heading">Scene interpretation</h2></div><span class="status">Automatic</span></div>
+      <div class="interpretation-grid">
+        <label class="toggle-row"><input id="interpretation-toggle" type="checkbox" checked><span><strong>Expressive reading</strong><small>Infer emotion, urgency, emphasis, and quieter moments from the writing.</small></span></label>
+        <label class="toggle-row"><input id="dialogue-toggle" type="checkbox" checked><span><strong>Distinguish dialogue speakers</strong><small>Give detected speakers subtle, consistent vocal differences.</small></span></label>
+      </div>
+      <p id="scene-note" class="support-note" aria-live="polite">Arbor will look for emotional cues and dialogue patterns as it reads.</p>
     </section>
 
     <section class="settings-card" aria-labelledby="settings-heading">
