@@ -43,7 +43,8 @@
     <section class="settings-card" aria-labelledby="settings-heading">
       <div class="section-heading"><div><p class="eyebrow">Make it yours</p><h2 id="settings-heading">Voice & pacing</h2></div></div>
       <div class="settings-grid">
-        <div class="setting full"><label class="field-label" for="voice-select">Voice</label><select id="voice-select"><option value="">Loading available voices…</option></select><p class="hint">Available voices depend on your browser and device.</p></div>
+        <div class="setting full"><label class="field-label" for="accent-select">Accent preference</label><select id="accent-select"><option value="en-GB" selected>English (United Kingdom)</option><option value="en-US">English (United States)</option><option value="auto">Automatic English</option></select><p class="hint">Arbor Reader will prefer a matching voice if your Mac has one installed.</p></div>
+        <div class="setting full"><label class="field-label" for="voice-select">Voice</label><select id="voice-select"><option value="">Loading available voices…</option></select><p class="hint">Choose the closest available voice; the accent setting above helps narrow the list.</p></div>
         <div class="setting"><label class="field-label" for="rate-range">Speaking speed <output id="rate-value">0.9×</output></label><input id="rate-range" type="range" min="0.65" max="1.25" value="0.9" step="0.05"></div>
         <div class="setting"><label class="field-label" for="pitch-range">Pitch <output id="pitch-value">1.0</output></label><input id="pitch-range" type="range" min="0.7" max="1.3" value="1" step="0.05"></div>
         <div class="setting"><label class="field-label" for="pause-range">Pause length <output id="pause-value">1.0×</output></label><input id="pause-range" type="range" min="0.5" max="2" value="1" step="0.1"></div>
