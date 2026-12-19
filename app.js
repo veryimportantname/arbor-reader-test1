@@ -1,7 +1,7 @@
 (() => {
   const synth = window.speechSynthesis;
   const $ = id => document.getElementById(id);
-  const textInput = $('text-input'), voiceSelect = $('voice-select');
+  const textInput = $('text-input'), voiceSelect = $('voice-select'), accentSelect = $('accent-select');
   const play = $('play-button'), pause = $('pause-button'), stop = $('stop-button');
   const status = $('status'), progressBar = $('progress-bar'), progressLabel = $('progress-label');
   const rate = $('rate-range'), pitch = $('pitch-range'), pauseScale = $('pause-range');
@@ -46,8 +46,12 @@
       o.textContent=v.name+' ('+v.lang+')'+(v.default?' — Default':'');
       voiceSelect.append(o);
     });
-    const preferred = voices.findIndex(v => /en/i.test(v.lang) && /natural|premium|enhanced/i.test(v.name));
-    voiceSelect.value = old !== '' && voices[Number(old)] ? old : String(preferred >= 0 ? preferred : Math.max(0,voices.findIndex(v=>v.default)));
+    const accent = accentSelect ? accentSelect.value : 'en-GB';
+    const matching = voices.map((v,i)=>({v,i})).filter(x => accent==='auto' ? /^en(-|$)/i.test(x.v.lang) : x.v.lang.toLowerCase().startsWith(accent.toLowerCase()));
+    const natural = matching.find(x => /natural|premium|enhanced/i.test(x.v.name));
+    const fallbackEnglish = voices.findIndex(v => /^en(-|$)/i.test(v.lang));
+    const preferred = natural ? natural.i : matching.length ? matching[0].i : fallbackEnglish >= 0 ? fallbackEnglish : Math.max(0,voices.findIndex(v=>v.default));
+    voiceSelect.value = old !== '' && voices[Number(old)] ? old : String(preferred);
   }
   function classify(text, context){
     const combined = text + ' ' + (context || '');
@@ -222,8 +226,9 @@
   dialogueToggle.addEventListener('change',()=>{
     sceneNote.textContent=dialogueToggle.checked?'Speaker variation is on. Detected dialogue turns will receive subtle vocal shifts.':'Speaker variation is off. Dialogue will use one consistent vocal profile.';
   });
+  if(accentSelect) accentSelect.addEventListener('change',()=>{loadVoices();sceneNote.textContent='Accent preference updated. The closest available voice on this device has been selected.';});
   if(synth){loadVoices();synth.addEventListener?.('voiceschanged',loadVoices);}
   else $('support-note').textContent='Speech playback is not available in this browser. Try a current version of Safari, Chrome, or Edge.';
-  $('support-note').textContent='This version uses your browser’s speech engine. It can adjust pitch, pace, pauses, and volume, but it cannot produce a true human shout or fully acted whisper. Results vary by voice and browser.';
+  $('support-note').textContent='Accent and voice quality depend on the voices installed on your device. This prototype can shape pacing, pauses, pitch, and emphasis, but it cannot clone the old Arbor voice or fully perform human-like shouting and whispering.';
   updateControls(false);updateProgress();
 })();
