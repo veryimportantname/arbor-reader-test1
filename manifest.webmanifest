@@ -1,0 +1,11 @@
+{
+  "name": "Arbor Reader",
+  "short_name": "Arbor Reader",
+  "description": "A calm, adjustable text-to-speech reader.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101211",
+  "theme_color": "#171717",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

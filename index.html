@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="A simple, privacy-friendly text-to-speech reader with adjustable voice pacing.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Arbor Reader</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">A</div>
+      <div><p class="eyebrow">A calm reading space</p><h1>Arbor Reader</h1></div>
+      <span class="local-badge">Runs on your device</span>
+    </header>
+
+    <section class="reader-card" aria-labelledby="reader-heading">
+      <div class="section-heading"><div><p class="eyebrow">Your reading desk</p><h2 id="reader-heading">Read aloud</h2></div><span id="status" class="status" role="status">Ready</span></div>
+      <label class="field-label" for="text-input">Text to read</label>
+      <textarea id="text-input" spellcheck="true" placeholder="Paste or type something you'd like Arbor Reader to read aloud…">Welcome to Arbor Reader. Paste your text here, choose a voice, and press play. You can adjust the pace and pauses to create a more comfortable listening experience.</textarea>
+      <div class="toolbar">
+        <button id="play-button" class="button primary" type="button">▶ Play</button>
+        <button id="pause-button" class="button secondary" type="button" disabled>Ⅱ Pause</button>
+        <button id="stop-button" class="button secondary" type="button" disabled>■ Stop</button>
+        <span class="spacer"></span><span id="progress-label" class="progress-label">0%</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </section>
+
+    <section class="settings-card" aria-labelledby="settings-heading">
+      <div class="section-heading"><div><p class="eyebrow">Make it yours</p><h2 id="settings-heading">Voice & pacing</h2></div></div>
+      <div class="settings-grid">
+        <div class="setting full"><label class="field-label" for="voice-select">Voice</label><select id="voice-select"><option value="">Loading available voices…</option></select><p class="hint">Available voices depend on your browser and device.</p></div>
+        <div class="setting"><label class="field-label" for="rate-range">Speaking speed <output id="rate-value">0.9×</output></label><input id="rate-range" type="range" min="0.65" max="1.25" value="0.9" step="0.05"></div>
+        <div class="setting"><label class="field-label" for="pitch-range">Pitch <output id="pitch-value">1.0</output></label><input id="pitch-range" type="range" min="0.7" max="1.3" value="1" step="0.05"></div>
+        <div class="setting"><label class="field-label" for="pause-range">Pause length <output id="pause-value">1.0×</output></label><input id="pause-range" type="range" min="0.5" max="2" value="1" step="0.1"></div>
+        <div class="setting check-setting"><label><input id="paragraph-pauses" type="checkbox" checked> Add a pause between paragraphs</label></div>
+      </div>
+      <p id="support-note" class="support-note"></p>
+    </section>
+    <footer><span>Arbor Reader · Independent prototype</span><span>Your text stays in this browser.</span></footer>
+  </main>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));</script>
+</body>
+</html>
